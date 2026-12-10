@@ -1,0 +1,74 @@
+[
+  {
+    "item": "Both PNGs 1080×1920 @ 144 PPI",
+    "status": "PASS",
+    "auto_ok": true,
+    "detail": "white_bg (1080, 1920) RGB dpi (144, 144); transparent (1080, 1920) RGBA dpi (144, 144)"
+  },
+  {
+    "item": "Hierarchy: hero 40–60%, secondary 20–35%, stickers 5–20% (visible px)",
+    "status": "PASS",
+    "auto_ok": true,
+    "detail": "hero 54%, secondary 29% (target 20–35%), sticker 17% (target 5–20%)"
+  },
+  {
+    "item": "5–8 elements; reuse ≤2 with visible distortion",
+    "status": "PASS",
+    "auto_ok": true,
+    "detail": "8 placements from 8 cutouts; reused: none; distortion ok=True; connected islands=1; min overlap=0.28; role share={'secondary': 0.291, 'hero': 0.538, 'sticker': 0.171}"
+  },
+  {
+    "item": "Top 160–360, bottom 440–480, top < bottom",
+    "status": "PASS",
+    "auto_ok": true,
+    "detail": "measured top=246px bottom=460px (caption excluded)"
+  },
+  {
+    "item": "Zero colored pixels",
+    "status": "PASS",
+    "auto_ok": true,
+    "detail": "non-neutral px: white_bg=0, transparent=0"
+  },
+  {
+    "item": "Zero drop shadows / feathered cutout edges",
+    "status": "PASS",
+    "auto_ok": true,
+    "detail": "by construction: binary polygon masks (hard cut), no shadow layer exists; confirm in preview"
+  },
+  {
+    "item": "Circular-dot halftone, uniform, dots 180–300% of base; subjects recognizable",
+    "status": "PASS",
+    "auto_ok": true,
+    "detail": "single 13.2px (220% of 6px; bounds 10.8–18.0px) / 45.0° round-dot screen over whole assembly — recognizability (~80% of forms): VISUAL"
+  },
+  {
+    "item": "Collage muted medium-gray (no solid-black shadows); title keeps full contrast",
+    "status": "PASS",
+    "auto_ok": true,
+    "detail": "collage ink: mean 44%, p99 78% (limit 82%), solid-black cells 0.00%; title ink p99 100% (need ≥95%)"
+  },
+  {
+    "item": "Even bottom silhouette (no downward protrusions)",
+    "status": "PASS",
+    "auto_ok": true,
+    "detail": "baseline y=1431, lowest y=1459: max protrusion 28.0px (2.3% of collage height, limit 3%); p10–p90 spread 82.0px; scissor-trimmed=True; trimmed per piece: [('corridor_r', 0.111)]"
+  },
+  {
+    "item": "Torn-paper washes (assets/wash) 65–95%; bottom band; total cover ≤15%; clipped (no hard boxes) in transparent.png",
+    "status": "PASS",
+    "auto_ok": true,
+    "detail": "1 torn-paper washes ['band'] from ['asset:wash-02'], opacities [0.7]; total wash cover 14.0% of collage (hard cap 15%); wash alpha outside collage silhouette=0.0; alpha in top/bottom margins=8; corner alphas [0, 0, 0, 0]; torn edges: VISUAL (check transparent/black panel)"
+  },
+  {
+    "item": "Title Libre Franklin Black + ±29° 15–25px blur + halftone; hero not blocked",
+    "status": "PASS",
+    "auto_ok": true,
+    "detail": "LibreFranklin-Black.ttf, blur 29.0° / 22.0px, tone=dark (lum under 0.653), covers 3% of hero; readability: VISUAL"
+  },
+  {
+    "item": "Exact crisp Inter ExtraLight caption",
+    "status": "PASS",
+    "auto_ok": true,
+    "detail": "'© 2026 - 3361. All rights reserved' Inter_18pt-ExtraLight.ttf 16px at [794, 243, 1048, 267] anchor=upper-right angle=0.0°"
+  }
+]

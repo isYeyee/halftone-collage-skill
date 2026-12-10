@@ -34,6 +34,7 @@ A monochrome halftone collage poster background generator. Given **4–7 local p
     - **Top margin:** `160–360 px`
     - **Bottom margin:** `440–480 px`
     - Top margin must always be noticeably smaller than the bottom margin to leave calm, open space at the bottom for future overlay elements.
+    - **Even bottom silhouette:** The collage's bottom edge must form a relatively even, balanced baseline. No cutout may jut or poke far downward into the bottom margin. Compose the base so the bottoms line up; residual protrusions (more than `1.5%` of collage height below the median bottom edge) are trimmed with a hard scissor cut.
     - Horizontal margins/bleeds are flexible (mostly floating with margins on all four sides; occasionally bleeding off one side if visually balanced).
 - **Fonts (bundle locally in `assets/fonts/` for deterministic rendering):**
     - Display Title: `Libre Franklin` — **Black**
@@ -70,12 +71,17 @@ Execute in this exact layer order:
 2. **Color Cutout Assembly:** Composite hero + overlapping/underlapping secondary and sticker elements inside the vertical safe area (`top: 160–360 px`, `bottom: 440–480 px`).
 3. **Unified Monochrome Halftone:** Convert the entire assembled collage uniformly into **coarse monochrome circular-dot halftone**.
     - **Dot Shape:** Circular dots.
-    - **Coarseness Guardrail:** Keep dots coarse enough to read clearly as halftone print texture, while fine enough that **every landmark, building, and sign remains clearly recognizable**.
+    - **Dot Size:** Bold, coarse print texture at **`200%–300%`** of the `~6 px` reference screen pitch. Default `~220%` (`13.2 px`), sweet spot `220%–250%`. **Hard bounds: never below `180%` (`10.8 px`), never above `300%` (`18 px`).**
+    - **Coarseness Guardrail:** Within those bounds, keep roughly **80% of subject forms clearly recognizable** (boost local contrast rather than global contrast).
+    - **Tone:** Soft, muted **medium-gray** collage. Reduce contrast and lift harsh pure-black shadows before screening so that the darkest areas stay as open dots (no solid black). This applies to the collage only; the display title keeps its full contrast.
 4. **Softening Washes:** Layer semi-transparent white / light-gray washes (**opacity `65%–95%`**) over the halftone collage—especially along lower/side edges to soften transitions and **underneath the display title** as a readability buffer. For the transparent PNG variant, clip washes to the collage mask (or feather edges smoothly) to prevent hard white boxes.
+    - **Torn-Paper Shapes Only:** Every wash is hand-torn paper in the style of the scans in `assets/wash/`. Either use those assets directly (freely scaled, non-uniformly stretched or compressed, flipped or rotated to fit) or generate shapes closely matching them. Never build washes from arranged or overlapping ellipses.
+    - **Opacity:** The `assets/wash/` files are **100% opaque**; always reduce their opacity when compositing (within `65%–95%`) so the halftone collage softly shows through.
+    - **Bottom Wash & Coverage Cap:** Position the wash along the bottom edge of the collage to lightly soften the lower transition. **Hard limit: washes cover no more than `15%` of the collage area.** Place the display title over the bottom wash when it needs a readability buffer.
 5. **Display Title (Location Name):**
     - **Font:** `Libre Franklin Black`.
     - **Effect Chain:** Apply **Motion Blur** (angle **`±29°`**, offset/distance **`15–25 px`**) → **Halftone** for a gritty spray-painted texture.
-    - **Contrast:** Significantly darker and heavier than the collage (or occasionally inverted to light white-to-gray when placed over a very dark architectural mass).
+    - **Contrast:** Significantly darker and heavier than the collage (or occasionally inverted to light white-to-gray when placed over a very dark architectural mass). Keep the title at full high contrast even though the collage is muted gray, so the typography pops.
     - **Adaptive Layout & Non-Uniform Typography:**
         - *Long single word:* Scale down font size to fit cleanly.
         - *Long multi-word name:* Split across multiple lines / diagonal layout (reference: *East Village*).
@@ -99,6 +105,10 @@ Execute in this exact layer order:
 - Never make all elements the same scale.
 - Never alter the micro-caption string `© 2026 - 3361. All rights reserved`.
 - Never leave hard rectangular wash edges in the transparent PNG variant.
+- Never build washes from ellipses or blobs; use torn-paper shapes (`assets/wash/`).
+- Never composite the wash assets at 100% opacity, and never let washes cover more than `15%` of the collage.
+- Never let cutouts jut downward from the collage's bottom edge.
+- Never use halftone dots outside `180%–300%` of the reference pitch, and never let collage shadows go solid black.
 - Never copy annotation text, arrows, callouts, or redlines from `references/02-annotated-notes/` into generated outputs.
 
 ### Post-Generation QA Checklist
@@ -106,9 +116,11 @@ Execute in this exact layer order:
 - [ ]  Both `white_bg.png` and `transparent.png` exported at `1080 × 1920 px` (`144 PPI`).
 - [ ]  `5–8` collage elements present; any reused element appears `≤ 2` times with visible distortion.
 - [ ]  Top margin within `160–360 px`; bottom margin within `440–480 px` (top < bottom).
+- [ ]  Bottom silhouette forms an even baseline with no downward protrusions.
 - [ ]  Zero colored pixels, zero drop shadows, zero feathered cutout edges.
-- [ ]  Circular-dot halftone applied uniformly; subjects remain recognizable.
-- [ ]  Washes at `65%–95%` opacity; cleanly masked/feathered in `transparent.png`.
+- [ ]  Circular-dot halftone applied uniformly at `200%–300%` (never `<180%` / `>300%`) of the reference dot size; ~80% of subject forms remain recognizable.
+- [ ]  Collage reads muted medium-gray (no solid-black shadows); display title keeps full contrast.
+- [ ]  Torn-paper washes (`assets/wash/` style) at `65%–95%` opacity along the collage bottom, covering `≤ 15%` of the collage; cleanly masked/feathered in `transparent.png`.
 - [ ]  Display title uses `Libre Franklin Black` + `±29°` (`15–25 px`) motion blur + halftone, readable and not fully blocking hero.
 - [ ]  Exact crisp `Inter ExtraLight` micro-caption `© 2026 - 3361. All rights reserved` included.
 
@@ -121,7 +133,8 @@ Keep reference images organized by purpose in GitHub. During **initial Skill/too
 ├── README.md
 ├── SKILL.md                       # Phase 1: Claude Code Skill entrypoint
 ├── assets/
-│   └── fonts/                     # LibreFranklin-Black.ttf, Inter-ExtraLight.ttf
+│   ├── fonts/                     # LibreFranklin-Black.ttf, Inter-ExtraLight.ttf
+│   └── wash/                      # Torn-paper wash scans (RGBA, 100% opaque — always composited at 65–95%)
 └── references/
     ├── INDEX.md                   # 1-line label per image (what each image demonstrates)
     ├── 01-final-clean/            # Clean finished posters (visual target & QA reference; incl. East Village, inverted title)
