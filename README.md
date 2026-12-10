@@ -146,4 +146,4 @@ You can also drive the renderer yourself:
 
 ## Credits
 
-- [**Libre Franklin**](https://github.com/googlefonts/Libre-Franklin) (© The Libre Franklin Project Authors) and [**Inter**](https://github.com/rsms/inter) (© The Inter Project Authors) are used under the [SIL Open Font License 1.1](https://openfontlicense.org). Their licence files are in `assets/fonts/*/OFL.txt`.
+- [**Libre Franklin**](https://github.com/googlefonts/Libre-Franklin) (© The Libre Franklin Project Authors) and [**Inter**](https://github.com/rsms/inter) (© The Inter Project Authors) are used under the [SIL Open Font License 1.1](https://openfontlicense.org).
