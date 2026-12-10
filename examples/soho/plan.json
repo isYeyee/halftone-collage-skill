@@ -528,8 +528,5 @@
     "blur_angle": 29,
     "blur_len": 22,
     "tone": "auto"
-  },
-  "caption": {
-    "anchor": "upper-right"
   }
 }

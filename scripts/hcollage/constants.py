@@ -8,7 +8,7 @@ W, H = 1080, 1920
 DPI = 144
 SS = 2  # internal supersampling factor; everything renders at (W*SS, H*SS) then downsamples
 
-# Safe area (SKILL.md §3). Applies to collage + display title; micro-caption is exempt.
+# Safe area (SKILL.md §3). Applies to collage + display title.
 TOP_RANGE = (160, 360)
 BOTTOM_RANGE = (440, 480)
 DEFAULT_TOP = 250
@@ -48,12 +48,6 @@ BLUR_LEN = (15, 25)
 TITLE_INK = 0x3C                 # #3C3C3C default
 TITLE_INK_RANGE = (0x2D, 0x4E)   # #2D2D2D – #4E4E4E
 TITLE_MIN_CONTRAST = 0.25
-
-# Micro-caption (SKILL.md §5.6) — hardcoded, never alter.
-CAPTION = "© 2026 - 3361. All rights reserved"
-FONT_CAPTION = ROOT / "assets/fonts/Inter/static/Inter_18pt-ExtraLight.ttf"
-CAPTION_SIZE = 16          # px at 1x → ~247 px wide, matching the references
-CAPTION_GRAY = 30          # near-black; ExtraLight strokes read as mid-gray at this size
 
 # Halftone (SKILL.md §5.3). Base pitch distilled from the references (~6 px at 1080 w);
 # the production screen is 180–300 % of it, default ≈233 % (14 px).

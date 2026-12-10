@@ -31,7 +31,6 @@ Every poster follows the same look:
 - **Bold halftone.** Large round dots over a soft, mid-gray image.
 - **Torn-paper wash.** A scanned torn-paper strip softens the bottom of the collage.
 - **Display title.** The place name in Libre Franklin Black with a 29° motion blur and a gritty print texture, adapted to the name's length: short names go big and distorted, long ones shrink, multi-word ones split.
-- **Fixed caption.** A tiny, crisp `© 2026 - 3361. All rights reserved` line in Inter ExtraLight.
 - **Room for overlays.** A calm, empty band at the bottom is always kept free.
 
 ## How it works
@@ -66,7 +65,7 @@ python scripts/render.py examples/soho/plan.json
 python scripts/qa.py examples/soho/out/soho_manifest.json
 ```
 
-The posters land in `examples/soho/out/`. `soho_qa_preview.png` shows the poster over white, black, colour and a checkerboard, with close-ups of the halftone, title and caption.
+The posters land in `examples/soho/out/`. `soho_qa_preview.png` shows the poster over white, black, colour and a checkerboard, with close-ups of the halftone and title.
 
 ## Make your own poster with Claude Code
 

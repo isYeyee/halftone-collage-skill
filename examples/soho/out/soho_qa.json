@@ -21,7 +21,7 @@
     "item": "Top 160–360, bottom 440–480, top < bottom",
     "status": "PASS",
     "auto_ok": true,
-    "detail": "measured top=246px bottom=460px (caption excluded)"
+    "detail": "measured top=246px bottom=460px"
   },
   {
     "item": "Zero colored pixels",
@@ -64,11 +64,5 @@
     "status": "PASS",
     "auto_ok": true,
     "detail": "LibreFranklin-Black.ttf, blur 29.0° / 22.0px, tone=dark (lum under 0.653), covers 3% of hero; readability: VISUAL"
-  },
-  {
-    "item": "Exact crisp Inter ExtraLight caption",
-    "status": "PASS",
-    "auto_ok": true,
-    "detail": "'© 2026 - 3361. All rights reserved' Inter_18pt-ExtraLight.ttf 16px at [794, 243, 1048, 267] anchor=upper-right angle=0.0°"
   }
 ]

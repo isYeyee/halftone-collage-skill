@@ -273,22 +273,5 @@
       1399
     ]
   },
-  "caption": {
-    "text": "© 2026 - 3361. All rights reserved",
-    "font": "Inter_18pt-ExtraLight.ttf",
-    "size": 16,
-    "center": [
-      921,
-      255
-    ],
-    "angle": 0.0,
-    "anchor": "upper-right",
-    "bbox": [
-      794,
-      243,
-      1048,
-      267
-    ]
-  },
   "warnings": []
 }

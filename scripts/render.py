@@ -27,7 +27,6 @@ def main():
     print(json.dumps({k: m[k] for k in ("outputs", "placement_count", "role_share", "margins", "fit",
                                         "islands", "warnings")}, indent=2))
     print("title:", {k: m["title"][k] for k in ("tone", "over_collage", "lum_under", "bbox")})
-    print("caption:", m["caption"]["anchor"], m["caption"]["bbox"])
 
 
 if __name__ == "__main__":

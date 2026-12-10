@@ -1,7 +1,7 @@
 """plan.json → <slug>_white_bg.png + <slug>_transparent.png + manifest.json.
 
 Layer order (SKILL.md §5): base canvas → colour cutout assembly → unified halftone →
-washes → display title → micro-caption.
+washes → display title.
 """
 import copy
 import json
@@ -221,22 +221,7 @@ def render(plan_path, out_dir=None, debug=True):
     P, A = _premul_over(P, A, tval, tink)
     P1, A1 = _down(P), _down(A)
 
-    # ------------------------------------------------------------ caption (layer 6) — composited at 1x for crispness
-    occ = _down(((ink > 0.05) | cmask | (tink > 0.05)).astype(np.float32)) > 0.01
-    occ = cv2.dilate(occ.astype(np.uint8), np.ones((25, 25), np.uint8)).astype(bool)
     tb1 = g.union_bbox([g.bbox(q / ss) for q in tquads])
-    q0 = tquads[0] / ss
-    title_angle = float(np.degrees(np.arctan2(-(q0[2][1] - q0[3][1]), q0[2][0] - q0[3][0])))
-    cspec = plan.get("caption", {"anchor": "upper-right"})
-    ccx, ccy, cang, cused = typography.place_caption(cspec, occ, cbox_canvas, tb1, title_angle)
-    cap = typography.caption_image(ss, cang)
-    cap1 = cv2.resize(cap, (max(1, round(cap.shape[1] / ss)), max(1, round(cap.shape[0] / ss))), interpolation=cv2.INTER_AREA)
-    ch, cw = cap1.shape
-    x0, y0 = int(round(ccx - cw / 2)), int(round(ccy - ch / 2))
-    capA = np.zeros((C.H, C.W), np.float32)
-    xa, ya, xb, yb = max(0, x0), max(0, y0), min(C.W, x0 + cw), min(C.H, y0 + ch)
-    capA[ya:yb, xa:xb] = cap1[ya - y0:yb - y0, xa - x0:xb - x0]
-    P1, A1 = _premul_over(P1, A1, C.CAPTION_GRAY / 255, capA)
 
     # ------------------------------------------------------------ export
     white = P1 + (1 - A1)  # over #FFFFFF
@@ -318,9 +303,6 @@ def render(plan_path, out_dir=None, debug=True):
                   "over_collage": round(over_collage, 3),
                   "lum_under": round(mean_under, 3), "hero_cover": round(hero_cover, 3),
                   "bbox": [round(v) for v in tb1]},
-        "caption": {"text": C.CAPTION, "font": C.FONT_CAPTION.name, "size": C.CAPTION_SIZE,
-                    "center": [round(ccx), round(ccy)], "angle": round(cang, 1), "anchor": cused,
-                    "bbox": [xa, ya, xb, yb]},
         "warnings": warns,
     }
     (out / f"{slug}_manifest.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False))

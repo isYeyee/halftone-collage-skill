@@ -40,7 +40,7 @@ A monochrome halftone collage poster background generator. Given **4–7 local p
 1. **With Background (`<slug>_white_bg.png`)**: Flattened PNG on a pure white (`#FFFFFF`) canvas.
 2. **Transparent Background (`<slug>_transparent.png`)**: PNG with the `#FFFFFF` base canvas removed (transparent alpha channel).
     - **Wash Clipping Requirement:** Clip the `65%–95%` white/light-gray washes to the collage silhouette mask (or apply soft feathered alpha falloff) so no hard rectangular white edges appear when placed over dark or colored backgrounds.
-    - **Clean Alpha:** Keep the outer negative space fully transparent while preserving crisp edges on cutouts, halftone dots, display title, and micro-caption.
+    - **Clean Alpha:** Keep the outer negative space fully transparent while preserving crisp edges on cutouts, halftone dots and display title.
 
 ### §3 Canvas & Technical Specs
 
@@ -55,7 +55,7 @@ A monochrome halftone collage poster background generator. Given **4–7 local p
     - Horizontal margins/bleeds are flexible (mostly floating with margins on all four sides; occasionally bleeding off one side if visually balanced).
 - **Fonts (bundle locally in `assets/fonts/` for deterministic rendering):**
     - Display Title: `Libre Franklin` — **Black**
-    - Micro-Caption: `Inter` — **ExtraLight**
+    - No other text is rendered on the poster (no caption, credit or copyright line).
 
 ### §4 Subject Selection, Cutout & Element Logic
 
@@ -104,10 +104,6 @@ Execute in this exact layer order:
         - *Long multi-word name:* Split across multiple lines / diagonal layout (reference: *East Village*).
         - *Short name:* Scale up and/or apply non-uniform stretch/distortion to anchor visual weight.
         - Placement and distortion are flexible (upright, tilted, skewed, perspective-tapered, stretched/compressed—non-uniform scaling allowed). Slightly overlap the collage edge without completely obscuring the hero focal point.
-6. **Micro-Caption (Hardcoded):**
-    - **Exact String:** `© 2026 - 3361. All rights reserved` *(Fixed constant—never alter year, number, or wording.)*
-    - **Font & Treatment:** `Inter ExtraLight`, tiny, razor-sharp, **zero texture / blur / halftone**.
-    - **Placement:** Negative space (tucked near title, upper-right, or far canvas corner) to counterbalance the collage silhouette.
 
 ### §6 Hard Constraints (Never Do) & QA Checklist
 
@@ -120,7 +116,7 @@ Execute in this exact layer order:
 - Never fill the canvas edge-to-edge without respecting top/bottom white space.
 - Never use perfectly symmetrical or rigid grid layouts.
 - Never make all elements the same scale.
-- Never alter the micro-caption string `© 2026 - 3361. All rights reserved`.
+- Never add a caption, copyright line or any text other than the display title (some reference posters have a small caption; don't copy it).
 - Never leave hard rectangular wash edges in the transparent PNG variant.
 - Never build washes from ellipses or blobs; use torn-paper shapes (`assets/wash/`).
 - Never composite the wash assets at 100% opacity, and never let washes cover more than `15%` of the collage.
@@ -139,7 +135,7 @@ Execute in this exact layer order:
 - [ ]  Collage reads muted medium-gray (no solid-black shadows); display title is deep charcoal (`#2D2D2D`–`#4E4E4E`) and clearly darker than the collage.
 - [ ]  Torn-paper washes (`assets/wash/` style) at `65%–95%` opacity along the collage bottom, covering `≤ 15%` of the collage; cleanly masked/feathered in `transparent.png`.
 - [ ]  Display title uses `Libre Franklin Black` + `±29°` (`15–25 px`) motion blur + halftone, readable and not fully blocking hero.
-- [ ]  Exact crisp `Inter ExtraLight` micro-caption `© 2026 - 3361. All rights reserved` included.
+- [ ]  No text on the poster besides the display title.
 
 ### §7 Reference Assets — How to Use Them
 
@@ -149,7 +145,7 @@ Execute in this exact layer order:
 - `references/03-subject-cutouts/`: before/after examples of multi-cutting and recombining.
 - `references/04-collage-logic/`: layering, overlap, wash and margin breakdowns.
 - `assets/wash/`: torn-paper wash scans (RGBA, 100 % opaque; always composited at 65–95 %).
-- `assets/fonts/`: Libre Franklin Black (title) and Inter ExtraLight (caption), bundled for deterministic rendering.
+- `assets/fonts/`: Libre Franklin Black (title), bundled for deterministic rendering; Inter is only used to label QA and grid previews.
 
 **When developing the skill or renderer:** review `02-annotated-notes/` first, then the other reference folders in batches of 5–8 images, and distil the implicit patterns into code and `INDEX.md`.
 
@@ -227,8 +223,7 @@ straight photo edge is fine; avoid pixel-tight tracing.
                 "h_left": 0.07, "h_right": 0.115, "rise": 0.03}],
     "blur_angle": 29, "blur_len": 22, "tone": "auto|dark|light", "ink": "#3C3C3C",
     "wash": false
-  },
-  "caption": {"anchor": "upper-right"}
+  }
 }
 ```
 
@@ -301,15 +296,6 @@ Field notes:
 mostly on a very dark mass. `blur_angle` must be ±29, `blur_len` 15–25.
 Omit `pieces` to get a sensible automatic layout from the name.
 
-#### Caption
-The string `© 2026 - 3361. All rights reserved` is hardcoded in
-`scripts/hcollage/constants.py`; never put it in the plan. Choose only placement:
-`upper-right`, `upper-left`, `below-collage-right`, `under-title`
-(`"angle": "title"` to follow a skewed title), `title-baseline-opposite`,
-`corner-top-right`, `corner-bottom-right`, `corner-bottom-left`, or explicit
-`{"x", "y", "angle"}` (centre, 1080×1920 px). It is auto-nudged into free
-negative space. The caption is exempt from the safe-area margins.
-
 #### 4. Render
 ```bash
 python scripts/grid_preview.py --plan <plan.json> --out <work>/cuts   # check polygons first
@@ -323,7 +309,7 @@ plus `debug/` (colour draft, gray, tone, ink, wash alpha).
 python scripts/qa.py <out>/<slug>_manifest.json
 ```
 Fix every `FAIL`, then **look at** `<slug>_qa_preview.png` (white-bg,
-transparent over black / colour / checker, 1:1 halftone, title, caption) and
+transparent over black / colour / checker, 1:1 halftone, title) and
 judge the VISUAL items yourself:
 - Each landmark, building and sign recognizable through the dots? Faded or
   glare-washed signage → raise that placement's `gamma` (2–3) / `contrast`, or enlarge it.

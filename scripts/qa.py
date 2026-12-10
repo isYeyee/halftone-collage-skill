@@ -68,15 +68,12 @@ def check(manifest_path):
         f"connected islands={m['islands']}; min overlap={min(p['overlap'] for p in pls):.2f}; "
         f"role share={m['role_share']}")
 
-    # 3 margins (collage + title; caption exempt)
-    a = alpha.copy()
-    x0, y0, x1, y1 = m["caption"]["bbox"]
-    a[max(0, y0 - 2):y1 + 2, max(0, x0 - 2):x1 + 2] = 0
-    rows = np.where((a > 8).any(1))[0]  # strict: any visible pixel counts
+    # 3 margins (collage + title)
+    rows = np.where((alpha > 8).any(1))[0]  # strict: any visible pixel counts
     top, bottom = int(rows.min()), int(C.H - 1 - rows.max())
     add("Top 160–360, bottom 440–480, top < bottom",
         C.TOP_RANGE[0] <= top <= C.TOP_RANGE[1] and C.BOTTOM_RANGE[0] <= bottom <= C.BOTTOM_RANGE[1] and top < bottom,
-        f"measured top={top}px bottom={bottom}px (caption excluded)")
+        f"measured top={top}px bottom={bottom}px")
 
     # 4 monochrome / shadows / feathering
     col_w = int((np.ptp(W, axis=2) > 0).sum())
@@ -123,9 +120,8 @@ def check(manifest_path):
     band_ok = len(bands) >= 1 and total_cover <= C.WASH_COVER_MAX and all(w["cover"] >= C.BAND_COVER[0] - 0.005 for w in bands)
     torn_ok = all(w.get("style") in ("band", "scrap") for w in m["washes"])
     sources = [w.get("source", "?") for w in m["washes"]]
-    # outer negative space must be fully transparent (caption excluded)
-    frame = alpha.copy()
-    frame[max(0, y0 - 2):y1 + 2, max(0, x0 - 2):x1 + 2] = 0
+    # outer negative space must be fully transparent
+    frame = alpha
     band = np.r_[frame[:max(1, top)].ravel(), frame[C.H - bottom:].ravel()]
     corners = [int(frame[:20, :20].max()), int(frame[:20, -20:].max()),
                int(frame[-20:, :20].max()), int(frame[-20:, -20:].max())]
@@ -145,12 +141,6 @@ def check(manifest_path):
     add("Title Libre Franklin Black + ±29° 15–25px blur + halftone; hero not blocked", t_ok,
         f"{t['font']}, blur {t['blur_angle']}° / {t['blur_len']}px, tone={t['tone']} "
         f"(lum under {t['lum_under']}), covers {t['hero_cover']:.0%} of hero; readability: VISUAL")
-
-    # 8 caption
-    c = m["caption"]
-    inside = 0 <= x0 and 0 <= y0 and x1 <= C.W and y1 <= C.H and x1 - x0 > 100
-    add("Exact crisp Inter ExtraLight caption", c["text"] == C.CAPTION and c["font"] == "Inter_18pt-ExtraLight.ttf" and inside,
-        f"'{c['text']}' {c['font']} {c['size']}px at {c['bbox']} anchor={c['anchor']} angle={c['angle']}°")
 
     return m, res, (iw, it)
 
@@ -185,12 +175,9 @@ def preview(m, imgs, out):
     cx = C.W // 2
     cy = int(m["margins"]["top"] + fit["height"] * 0.4)
     tb = m["title"]["bbox"]
-    cb = m["caption"]["bbox"]
     crops = [("halftone 1:1", W.crop((cx - 200, cy - 190, cx + 200, cy + 190))),
              ("title 1:1", W.crop((max(0, tb[0] - 10), max(0, (tb[1] + tb[3]) // 2 - 190),
-                                   max(0, tb[0] - 10) + 400, max(0, (tb[1] + tb[3]) // 2 - 190) + 380))),
-             ("caption 3×", W.crop((cb[0] - 4, cb[1] - 4, cb[0] + 130, cb[3] + 4)).resize(((134) * 3, (cb[3] - cb[1] + 8) * 3), Image.NEAREST)),
-             ("caption on black 3×", over((0, 0, 0, 255)).crop((cb[0] - 4, cb[1] - 4, cb[0] + 130, cb[3] + 4)).resize(((134) * 3, (cb[3] - cb[1] + 8) * 3), Image.NEAREST))]
+                                   max(0, tb[0] - 10) + 400, max(0, (tb[1] + tb[3]) // 2 - 190) + 380)))]
     x = 10
     for name, im in crops:
         sheet.paste(im, (x, y + 25))
