@@ -1,0 +1,294 @@
+{
+  "location": "SoHo",
+  "slug": "soho",
+  "plan": "../plan.json",
+  "outputs": {
+    "white_bg": "soho_white_bg.png",
+    "transparent": "soho_transparent.png"
+  },
+  "canvas": {
+    "w": 1080,
+    "h": 1920,
+    "dpi": 144
+  },
+  "elements": {
+    "wedge": {
+      "role": "hero",
+      "photo": "s1",
+      "label": "wedge-shaped corner tenement + pedestrian",
+      "uses": 1
+    },
+    "castiron": {
+      "role": "secondary",
+      "photo": "s3",
+      "label": "cast-iron facade with fire escapes",
+      "uses": 1
+    },
+    "taxi": {
+      "role": "secondary",
+      "photo": "s2",
+      "label": "NYC taxi van",
+      "uses": 1
+    },
+    "corridor_r": {
+      "role": "secondary",
+      "photo": "s6",
+      "label": "right half of Broadway corridor (food truck, bus sign)",
+      "uses": 1
+    },
+    "jazz": {
+      "role": "sticker",
+      "photo": "s5",
+      "label": "Soho Jazz & Soul hanging sign",
+      "uses": 1
+    },
+    "lamp": {
+      "role": "sticker",
+      "photo": "s4",
+      "label": "hanging street lamp",
+      "uses": 1
+    },
+    "signals": {
+      "role": "sticker",
+      "photo": "s2",
+      "label": "traffic signal cluster",
+      "uses": 1
+    },
+    "banner": {
+      "role": "sticker",
+      "photo": "s6",
+      "label": "SoHo street banner",
+      "uses": 1
+    }
+  },
+  "placements": [
+    {
+      "element": "castiron",
+      "role": "secondary",
+      "cx": 390,
+      "cy": 700,
+      "height": 980,
+      "sx": 0.8,
+      "sy": 1.0,
+      "rot": -3,
+      "shear": 0.0,
+      "flip": false,
+      "overlap": 0.685,
+      "bottom_trimmed": 0.0,
+      "visible_share": 0.173
+    },
+    {
+      "element": "corridor_r",
+      "role": "secondary",
+      "cx": 770,
+      "cy": 1000,
+      "height": 600,
+      "sx": 0.7,
+      "sy": 1.2,
+      "rot": 1,
+      "shear": 0.0,
+      "flip": true,
+      "overlap": 0.86,
+      "bottom_trimmed": 0.111,
+      "visible_share": 0.008
+    },
+    {
+      "element": "wedge",
+      "role": "hero",
+      "cx": 620,
+      "cy": 700,
+      "height": 960,
+      "sx": 1.0,
+      "sy": 1.0,
+      "rot": 2,
+      "shear": 0.0,
+      "flip": false,
+      "overlap": 0.754,
+      "bottom_trimmed": 0.0,
+      "visible_share": 0.538
+    },
+    {
+      "element": "jazz",
+      "role": "sticker",
+      "cx": 340,
+      "cy": 1050,
+      "height": 300,
+      "sx": 1.0,
+      "sy": 1.0,
+      "rot": 8,
+      "shear": 0.0,
+      "flip": false,
+      "overlap": 0.826,
+      "bottom_trimmed": 0.0,
+      "visible_share": 0.103
+    },
+    {
+      "element": "lamp",
+      "role": "sticker",
+      "cx": 905,
+      "cy": 300,
+      "height": 190,
+      "sx": 1.0,
+      "sy": 1.0,
+      "rot": -4,
+      "shear": 0.0,
+      "flip": false,
+      "overlap": 0.373,
+      "bottom_trimmed": 0.0,
+      "visible_share": 0.007
+    },
+    {
+      "element": "banner",
+      "role": "sticker",
+      "cx": 890,
+      "cy": 830,
+      "height": 220,
+      "sx": 1.0,
+      "sy": 1.15,
+      "rot": -8,
+      "shear": 0.0,
+      "flip": false,
+      "overlap": 1.0,
+      "bottom_trimmed": 0.0,
+      "visible_share": 0.043
+    },
+    {
+      "element": "signals",
+      "role": "sticker",
+      "cx": 309.8,
+      "cy": 220.6,
+      "height": 175,
+      "sx": 1.0,
+      "sy": 1.0,
+      "rot": -18,
+      "shear": 0.0,
+      "flip": true,
+      "overlap": 0.284,
+      "bottom_trimmed": 0.0,
+      "visible_share": 0.017
+    },
+    {
+      "element": "taxi",
+      "role": "secondary",
+      "cx": 590,
+      "cy": 1110,
+      "height": 250,
+      "sx": 1.2,
+      "sy": 1.0,
+      "rot": 0.0,
+      "shear": 0.0,
+      "flip": false,
+      "overlap": 0.906,
+      "bottom_trimmed": 0.0,
+      "visible_share": 0.111
+    }
+  ],
+  "placement_count": 8,
+  "islands": 1,
+  "role_share": {
+    "secondary": 0.291,
+    "hero": 0.538,
+    "sticker": 0.171
+  },
+  "fit": {
+    "scale": 1.1,
+    "top_margin": 238.88,
+    "bottom_margin": 460.0,
+    "width": 1008.0,
+    "height": 1221.12
+  },
+  "margins": {
+    "top": 240,
+    "bottom": 460,
+    "left": 36,
+    "right": 35
+  },
+  "halftone": {
+    "shape": "circle",
+    "pitch_px": 13.2,
+    "scale": 2.2,
+    "angle": 45.0,
+    "tone_range": [
+      0.24,
+      0.97
+    ]
+  },
+  "tone": {
+    "collage_ink_p99": 0.782,
+    "collage_ink_mean": 0.44,
+    "solid_black_share": 0.0,
+    "title_ink_hex": "#3C3C3C",
+    "title_lum_median": 0.251,
+    "collage_lum_mean": 0.574
+  },
+  "bottom_edge": {
+    "baseline_y": 1431,
+    "lowest_y": 1459,
+    "max_protrusion_px": 28.0,
+    "max_protrusion_frac": 0.023,
+    "spread_p10_p90_px": 82.0,
+    "cut": true
+  },
+  "washes": [
+    {
+      "style": "band",
+      "source": "asset:wash-02",
+      "flip": false,
+      "opacity": 0.7,
+      "cover_target": 0.14,
+      "cover": 0.1398
+    }
+  ],
+  "wash_cover": 0.1398,
+  "wash_alpha_outside_silhouette": 0.0,
+  "title": {
+    "font": "LibreFranklin-Black.ttf",
+    "pieces": [
+      {
+        "text": "SOHO",
+        "x": 0.4,
+        "y": 0.95,
+        "w": 0.55,
+        "h_left": 0.07,
+        "h_right": 0.115,
+        "rise": 0.03
+      }
+    ],
+    "blur_angle": 29.0,
+    "blur_len": 22.0,
+    "tone": "dark",
+    "piece_over_collage": [
+      1.0
+    ],
+    "piece_lum_under": [
+      0.653
+    ],
+    "over_collage": 1.0,
+    "lum_under": 0.653,
+    "hero_cover": 0.03,
+    "bbox": [
+      439,
+      1222,
+      994,
+      1399
+    ]
+  },
+  "caption": {
+    "text": "© 2026 - 3361. All rights reserved",
+    "font": "Inter_18pt-ExtraLight.ttf",
+    "size": 16,
+    "center": [
+      921,
+      255
+    ],
+    "angle": 0.0,
+    "anchor": "upper-right",
+    "bbox": [
+      794,
+      243,
+      1048,
+      267
+    ]
+  },
+  "warnings": []
+}
