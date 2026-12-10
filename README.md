@@ -1,8 +1,8 @@
-# CollagePoster
+# halftone-collage-skill
 
 **Turn a handful of street photos and a neighbourhood name into a monochrome halftone collage poster.**
 
-CollagePoster cuts landmarks, signs and vehicles out of your photos and locks them into one dense, asymmetric collage. It then prints the whole thing as a coarse round-dot halftone, softens the base with torn paper, and sets the place name in big, motion-blurred type. You get a 1080 × 1920 (Instagram Story) poster background, both on white and with a transparent background, ready for you to add your own overlays.
+halftone-collage-skill cuts landmarks, signs and vehicles out of your photos and locks them into one dense, asymmetric collage. It then prints the whole thing as a coarse round-dot halftone, softens the base with torn paper, and sets the place name in big, motion-blurred type. You get a 1080 × 1920 (Instagram Story) poster background, both on white and with a transparent background, ready for you to add your own overlays.
 
 <table>
   <tr>
@@ -49,8 +49,8 @@ You can use it the easy way, through Claude Code, or write the `plan.json` yours
 - The packages in `requirements.txt`: Pillow, NumPy, OpenCV and SciPy
 
 ```bash
-git clone https://github.com/isYeyee/CollagePoster.git
-cd CollagePoster
+git clone https://github.com/isYeyee/halftone-collage-skill.git
+cd halftone-collage-skill
 pip install -r requirements.txt
 ```
 
@@ -74,7 +74,7 @@ This repository is a [Claude Code skill](https://docs.claude.com/en/docs/claude-
 1. Make the skill available to Claude Code. Either clone the repository into your personal skills folder:
 
    ```bash
-   git clone https://github.com/isYeyee/CollagePoster.git ~/.claude/skills/halftone-collage-poster
+   git clone https://github.com/isYeyee/halftone-collage-skill.git
    ```
 
    or open Claude Code inside the cloned repository.
